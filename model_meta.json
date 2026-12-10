@@ -1,0 +1,18 @@
+{
+  "feature_names": [
+    "Median Particle size (\u00b5m)",
+    "Sulphuric acid to Monazite ratio  ",
+    "Sulphuric acid concentration (%)",
+    "Baking time (min)",
+    "Baking temperature (\u00b0C)",
+    "Liquid to Solid ratio",
+    "Leaching Temperature (\u00b0C) ",
+    "Leaching time (min)"
+  ],
+  "target_name": "Monazite Processing Efficiency (%) ",
+  "clip_range": [
+    0.0,
+    100.0
+  ],
+  "note": "At inference, clip predictions to [clip_range[0], clip_range[1]]."
+}

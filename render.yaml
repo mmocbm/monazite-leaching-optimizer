@@ -1,0 +1,15 @@
+# Render Blueprint — auto-detected when you connect this repo on render.com
+# Deploy: render.com dashboard -> New -> Blueprint (or "New Web Service" and point at this repo)
+services:
+  - type: web
+    name: leaching-efficiency-optimizer
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # gunicorn binds to Render's $PORT (do NOT use `python app.py`, which hardcodes port 5000).
+    # --threads gives one process multiple threads so the SSE progress stream and
+    # normal page requests can run concurrently.
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.12
